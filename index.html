@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Постоянные клиенты</title>
+  <meta name="description" content="Постоянные клиенты магазина и их скидки">
+  <meta name="author" content="Нынаев">
+  <meta name="theme-color" content="#d3202a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Клиенты">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <h1>Постоянные клиенты</h1>
+      <button type="button" class="new" data-action="add">Добавить</button>
+    </div>
+    <input id="query" type="search" placeholder="Найти по имени или адресу" aria-label="Поиск клиента">
+  </header>
+
+  <!-- Выбор скидки: 5% это условие из задания -->
+  <nav id="discounts" aria-label="Размер скидки"></nav>
+
+  <div class="line">
+    <span id="found"></span>
+    <button type="button" id="order" data-action="order"></button>
+  </div>
+
+  <main id="cards"></main>
+
+  <footer>
+    <p>Приложение сделал Нынаев</p>
+    <button type="button" data-action="restore">Вернуть примеры</button>
+  </footer>
+
+  <dialog id="editor">
+    <form method="dialog">
+      <h2>Новый клиент</h2>
+
+      <label for="fio">ФИО покупателя</label>
+      <input id="fio" name="fio" required maxlength="80" autocomplete="off">
+
+      <label for="address">Домашний адрес</label>
+      <textarea id="address" name="address" rows="2" required maxlength="140"></textarea>
+
+      <label for="discount">Скидка, %</label>
+      <div class="stepper">
+        <button type="button" data-step="-1" aria-label="Уменьшить скидку">−</button>
+        <input id="discount" name="discount" type="number" inputmode="numeric" min="1" max="50" required>
+        <button type="button" data-step="1" aria-label="Увеличить скидку">+</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="ghost" data-action="close">Отмена</button>
+        <button type="submit" class="new">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Сообщение об удалении с возможностью вернуть -->
+  <div id="toast" role="status" hidden>
+    <span></span>
+    <button type="button" data-action="undo">Вернуть</button>
+  </div>
+
+  <!-- Заготовка карточки клиента -->
+  <template id="card">
+    <article>
+      <div class="tag"><b></b></div>
+      <div class="who">
+        <h2></h2>
+        <p></p>
+        <div class="buttons">
+          <button type="button" data-action="edit">Изменить</button>
+          <button type="button" data-action="delete">Удалить</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
